@@ -63,3 +63,36 @@ fun HalamanDetail(
         )
     }
 }
+
+@Composable
+fun BodyDetailSiswa(
+    detailUiState: DetailUiState,
+    modifier: Modifier = Modifier
+) {
+    when (detailUiState) {
+        is DetailUiState.Loading -> Text("Loading...", modifier = modifier)
+        is DetailUiState.Success -> DetailCard(siswa = detailUiState.siswa, modifier = modifier.padding(16.dp))
+        is DetailUiState.Error -> Text("Error loading data", modifier = modifier)
+    }
+}
+
+@Composable
+fun DetailCard(
+    siswa: DataSiswa,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(text = "ID: ${siswa.id}", style = MaterialTheme.typography.titleMedium)
+            Text(text = "Nama: ${siswa.nama}", style = MaterialTheme.typography.titleLarge)
+            Text(text = "Alamat: ${siswa.alamat}", style = MaterialTheme.typography.titleMedium)
+            Text(text = "Telepon: ${siswa.telpon}", style = MaterialTheme.typography.titleMedium)
+        }
+    }
+}
