@@ -19,4 +19,14 @@ class DefaultContainerApp : ContainerApp {
         level = HttpLoggingInterceptor.Level.BODY
     }
 
+    private val klien = OkHttpClient.Builder()
+        .addInterceptor(logging)
+        .build()
+
+    private val json = Json {
+        ignoreUnknownKeys = true
+        prettyPrint = true
+        isLenient = true
+        coerceInputValues = true
+    }
 
