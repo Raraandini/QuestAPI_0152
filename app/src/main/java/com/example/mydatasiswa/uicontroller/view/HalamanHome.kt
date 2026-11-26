@@ -147,3 +147,20 @@ fun ErrorScreen(
     }
 }
 
+@Composable
+fun DaftarSiswa(
+    itemSiswa: List<DataSiswa>,
+    modifier: Modifier = Modifier,
+    onSiswaClick: (DataSiswa) -> Unit = {},
+){
+    LazyColumn(modifier = modifier){
+        items(items = itemSiswa, key = { it.id }){ person ->
+            ItemSiswa(
+                siswa = person,
+                modifier = Modifier
+                    .padding(dimensionResource(id = R.dimen.padding_small))
+                    .clickable { onSiswaClick(person) },
+            )
+        }
+    }
+}
