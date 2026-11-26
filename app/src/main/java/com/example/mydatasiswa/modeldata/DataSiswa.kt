@@ -27,3 +27,11 @@ object StringOrIntSerializer : KSerializer<Int> {
     }
 }
 
+@Serializable
+data class DataSiswa(
+    @Serializable(with = StringOrIntSerializer::class)
+    val id: Int = 0,
+    val nama: String = "",
+    val alamat: String = "",
+    val telpon: String = ""
+)
