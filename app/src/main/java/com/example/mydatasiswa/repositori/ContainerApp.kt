@@ -30,3 +30,12 @@ class DefaultContainerApp : ContainerApp {
         coerceInputValues = true
     }
 
+    private val retrofit: Retrofit = Retrofit.Builder()
+        .baseUrl(baseUrl)
+        .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+        .client(klien)
+        .build()
+
+
+   
+}
