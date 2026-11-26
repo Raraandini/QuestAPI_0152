@@ -89,3 +89,29 @@ fun HomeScreen(
     }
 }
 
+@Composable
+fun HomeBody(
+    statusUiSiswa: StatusUiSiswa,
+    modifier: Modifier = Modifier,
+    onSiswaClick: (Int) -> Unit = {},
+    retryAction: () -> Unit = {},
+){
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier,
+    ){
+        when(statusUiSiswa){
+            is StatusUiSiswa.Loading -> LoadingScreen()
+            is StatusUiSiswa.Success -> DaftarSiswa(
+                itemSiswa = statusUiSiswa.siswa,
+                onSiswaClick = { onSiswaClick(it.id) },
+            )
+            is StatusUiSiswa.Error -> ErrorScreen(
+                modifier = modifier.fillMaxSize(),
+                message = statusUiSiswa.message,
+                retryAction = retryAction,
+            )
+        }
+    }
+}
+
