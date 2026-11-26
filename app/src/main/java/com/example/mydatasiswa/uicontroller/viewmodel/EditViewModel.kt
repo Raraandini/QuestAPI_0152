@@ -43,4 +43,9 @@ class EditViewModel(
         }
     }
 
+    suspend fun updateSiswa() {
+        if (validasiInput()) {
+            repositoryDataSiswa.updateSiswa(idSiswa, uiStateSiswa.detailSiswa.toDataSiswa())
+        }
+    }
 }
