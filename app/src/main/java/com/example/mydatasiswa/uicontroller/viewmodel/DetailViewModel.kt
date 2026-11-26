@@ -17,3 +17,27 @@ sealed interface DetailUiState {
     object Loading : DetailUiState
 }
 
+class DetailViewModel(
+    savedStateHandle: SavedStateHandle,
+    private val repositoryDataSiswa: RepositoryDataSiswa,
+) : ViewModel() {
+    var detailUiState: DetailUiState by mutableStateOf(DetailUiState.Loading)
+        private set
+
+    private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiDetail.idSiswa])
+
+    init {
+        getSiswaById()
+    }
+
+    fun getSiswaById() {
+        viewModelScope.launch {
+            detailUiState = DetailUiState.Loading
+            detailUiState = try {
+                DetailUiState.Success(repositoryDataSiswa.getSiswaById(idSiswa))
+            } catch (_: Exception) {
+                DetailUiState.Error
+            }
+        }
+    }
+}
