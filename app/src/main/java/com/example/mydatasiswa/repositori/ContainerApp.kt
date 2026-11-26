@@ -12,4 +12,11 @@ interface ContainerApp {
     val repositoryDataSiswa: RepositoryDataSiswa
 }
 
+class DefaultContainerApp : ContainerApp {
+    private val baseUrl = "http://10.0.2.2/tiumy/"
+
+    private val logging = HttpLoggingInterceptor().apply {
+        level = HttpLoggingInterceptor.Level.BODY
+    }
+
 
