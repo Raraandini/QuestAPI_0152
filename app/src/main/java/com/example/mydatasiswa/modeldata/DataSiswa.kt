@@ -17,4 +17,13 @@ object StringOrIntSerializer : KSerializer<Int> {
         encoder.encodeInt(value)
     }
 
+    override fun deserialize(decoder: Decoder): Int {
+        return if (decoder is JsonDecoder) {
+            val element = decoder.decodeJsonElement()
+            element.jsonPrimitive.intOrNull ?: element.jsonPrimitive.content.toIntOrNull() ?: 0
+        } else {
+            decoder.decodeInt()
+        }
+    }
+}
 
