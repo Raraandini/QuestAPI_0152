@@ -1,8 +1,10 @@
 package com.example.mydatasiswa.uicontroller.route
 
+import com.example.mydatasiswa.R
+
 object DestinasiDetail : DestinasiNavigasi {
-    override val route = "detail"
-    const val idSiswa = "id"
-    val routeWithArgs = "$route/{$idSiswa}"
-    override val titleRes = 0
+    override val route = "detail_siswa"
+    override val titleRes = R.string.detail_siswa
+    const val itemIdArg = "idSiswa"
+    val routeWithArgs = "$route/{$itemIdArg}"
 }
