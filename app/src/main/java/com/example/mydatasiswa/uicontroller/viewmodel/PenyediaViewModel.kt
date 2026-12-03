@@ -27,6 +27,11 @@ object PenyediaViewModel {
             )
         }
 
-        
+        initializer {
+            EditViewModel(
+                createSavedStateHandle(),
+                aplikasiDataSiswa().container.repositoryDataSiswa,
+            )
+        }
     }
 }
