@@ -1,5 +1,8 @@
+@file:OptIn(InternalSerializationApi::class)
+
 package com.example.mydatasiswa.uicontroller.viewmodel
 
+import android.annotation.SuppressLint
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -10,34 +13,45 @@ import com.example.mydatasiswa.modeldata.DataSiswa
 import com.example.mydatasiswa.repositori.RepositoryDataSiswa
 import com.example.mydatasiswa.uicontroller.route.DestinasiDetail
 import kotlinx.coroutines.launch
+import kotlinx.serialization.InternalSerializationApi
+import retrofit2.Response
+import java.io.IOException
 
-sealed interface DetailUiState {
-    data class Success(val siswa: DataSiswa) : DetailUiState
-    object Error : DetailUiState
-    object Loading : DetailUiState
+
+sealed interface StatusUIDetail {
+    data class Success(val satusiswa: DataSiswa) : StatusUIDetail
+    object Error : StatusUIDetail
+    object Loading : StatusUIDetail
 }
 
 class DetailViewModel(
     savedStateHandle: SavedStateHandle,
-    private val repositoryDataSiswa: RepositoryDataSiswa,
+    private val repositoryDataSiswa: RepositoryDataSiswa
 ) : ViewModel() {
-    var detailUiState: DetailUiState by mutableStateOf(DetailUiState.Loading)
+
+    private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiDetail.itemIdArg])
+
+    var statusUIDetail: StatusUIDetail by mutableStateOf(StatusUIDetail.Loading)
         private set
 
-    private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiDetail.idSiswa])
-
     init {
-        getSiswaById()
+        getSatuSiswa()
     }
 
-    fun getSiswaById() {
+    fun getSatuSiswa() {
         viewModelScope.launch {
-            detailUiState = DetailUiState.Loading
-            detailUiState = try {
-                DetailUiState.Success(repositoryDataSiswa.getSiswaById(idSiswa))
-            } catch (_: Exception) {
-                DetailUiState.Error
+            statusUIDetail = StatusUIDetail.Loading
+            statusUIDetail = try {
+                StatusUIDetail.Success(
+                    satusiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
+                )
+            } catch (e: Exception) {
+                e.printStackTrace()
+                println("Gagal Detail: ${e.message}")
+                StatusUIDetail.Error
             }
         }
     }
+
+ 
 }
