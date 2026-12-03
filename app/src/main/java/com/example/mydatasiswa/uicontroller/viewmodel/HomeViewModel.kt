@@ -27,7 +27,7 @@ class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : View
         viewModelScope.launch {
             listSiswa = StatusUiSiswa.Loading
             listSiswa = try {
-                StatusUiSiswa.Success(repositoryDataSiswa.getSiswa())
+                StatusUiSiswa.Success(repositoryDataSiswa.getDataSiswa())
             } catch (e: Exception) {
                 e.printStackTrace()
                 val errMsg = e.localizedMessage ?: e.message ?: "Gagal Loading"
@@ -40,7 +40,7 @@ class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : View
     fun deleteSiswa(id: Int) {
         viewModelScope.launch {
             try {
-                repositoryDataSiswa.deleteSiswa(id)
+                repositoryDataSiswa.hapusSatuSiswa(id)
                 loadSiswa()
             } catch (e: Exception) {
                 e.printStackTrace()
