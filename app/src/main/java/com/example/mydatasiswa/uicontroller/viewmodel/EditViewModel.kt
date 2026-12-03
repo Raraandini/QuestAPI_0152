@@ -9,23 +9,27 @@ import androidx.lifecycle.viewModelScope
 import com.example.mydatasiswa.repositori.RepositoryDataSiswa
 import com.example.mydatasiswa.uicontroller.route.DestinasiEdit
 import kotlinx.coroutines.launch
+import retrofit2.Response
 
 class EditViewModel(
     savedStateHandle: SavedStateHandle,
-    private val repositoryDataSiswa: RepositoryDataSiswa,
+    private val repositoryDataSiswa: RepositoryDataSiswa
 ) : ViewModel() {
+
     var uiStateSiswa by mutableStateOf(UIStateSiswa())
         private set
 
-    private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiEdit.idSiswa])
+    private val idSiswa: Int =
+        checkNotNull(savedStateHandle[DestinasiEdit.itemIdArg])
 
     init {
         viewModelScope.launch {
-            uiStateSiswa = try {
-                val detail = repositoryDataSiswa.getSiswaById(idSiswa).toDetailSiswa()
-                UIStateSiswa(detailSiswa = detail, isEntryValid = true)
-            } catch (_: Exception) {
-                UIStateSiswa()
+            try {
+                uiStateSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
+                    .toUiStateSiswa(isEntryValid = true)
+            } catch (e: Exception) {
+                e.printStackTrace()
+                println("Gagal Init EditViewModel: ${e.message}")
             }
         }
     }
@@ -33,19 +37,35 @@ class EditViewModel(
     fun updateUiState(detailSiswa: DetailSiswa) {
         uiStateSiswa = UIStateSiswa(
             detailSiswa = detailSiswa,
-            isEntryValid = validasiInput(detailSiswa),
+            isEntryValid = validasiInput(detailSiswa)
         )
     }
 
-    private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa): Boolean {
+    private fun validasiInput(
+        uiState: DetailSiswa = uiStateSiswa.detailSiswa
+    ): Boolean {
         return with(uiState) {
             nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
         }
     }
 
-    suspend fun updateSiswa() {
-        if (validasiInput()) {
-            repositoryDataSiswa.updateSiswa(idSiswa, uiStateSiswa.detailSiswa.toDataSiswa())
+    suspend fun editSatuSiswa() {
+        if (validasiInput(uiStateSiswa.detailSiswa)) {
+            try {
+                val call: Response<Void> = repositoryDataSiswa.editSatuSiswa(
+                    idSiswa,
+                    dataSiswa = uiStateSiswa.detailSiswa.toDataSiswa()
+                )
+
+                if (call.isSuccessful) {
+                    println("Update Sukses : ${call.message()}")
+                } else {
+                    println("Update Error : ${call.errorBody()}")
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+                println("Exception editSatuSiswa: ${e.message}")
+            }
         }
     }
 }
